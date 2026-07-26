@@ -1,0 +1,42 @@
+# ~/.config/blaze/viewer.toml
+# Configuration for `blaze view` — File viewer with syntax highlighting.
+#
+# Copy this file to ~/.config/blaze/viewer.toml and modify as needed.
+
+# Display theme
+theme = "Monokai Extended"
+theme_dark = "Monokai Extended"
+theme_light = "GitHub"
+
+# Style components: numbers, grid, header, changes, snip
+style = "numbers,grid,header"
+
+# Paging behavior: auto, always, never
+paging = "auto"
+
+# Custom pager command (default: less -RFX)
+pager = "less -RFX"
+
+# Tab width in spaces
+tabs = 4
+
+# Line wrapping: auto, always, never
+wrap = "auto"
+
+# Color output: auto, always, never
+color = "auto"
+
+# Binary file handling: no-printing, as-text
+binary = "no-printing"
+
+# Non-printable character notation: caret, unicode
+nonprintable_notation = "caret"
+
+# Map file extensions/patterns to syntax languages
+# Format: "*.extension:LanguageName"
+map_syntax = [
+    "*.py:Python",
+    "*.rs:Rust",
+    "*.js:JavaScript",
+    "*.ts:TypeScript",
+]

@@ -1,0 +1,189 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH blaze 1  "blaze 1.0.1" 
+.SH NAME
+blaze \- Blazing\-fast file search tool
+.SH SYNOPSIS
+\fBblaze\fR [\fB\-g\fR|\fB\-\-glob\fR] [\fB\-F\fR|\fB\-\-fixed\-strings\fR] [\fB\-r\fR|\fB\-\-regex\fR] [\fB\-p\fR|\fB\-\-full\-path\fR] [\fB\-t\fR|\fB\-\-type\fR] [\fB\-e\fR|\fB\-\-extension\fR] [\fB\-S\fR|\fB\-\-size\fR] [\fB\-\-changed\-within\fR] [\fB\-\-changed\-before\fR] [\fB\-E\fR|\fB\-\-exclude\fR] [\fB\-s\fR|\fB\-\-case\-sensitive\fR] [\fB\-i\fR|\fB\-\-ignore\-case\fR] [\fB\-H\fR|\fB\-\-hidden\fR] [\fB\-n\fR|\fB\-\-no\-ignore\fR] [\fB\-\-no\-ignore\-vcs\fR] [\fB\-u\fR|\fB\-\-unrestricted\fR] [\fB\-\-follow\fR] [\fB\-a\fR|\fB\-\-absolute\-path\fR] [\fB\-l\fR|\fB\-\-list\fR] [\fB\-L\fR|\fB\-\-long\fR] [\fB\-0\fR|\fB\-\-print0\fR] [\fB\-\-color\fR] [\fB\-m\fR|\fB\-\-modified\fR] [\fB\-d\fR|\fB\-\-max\-depth\fR] [\fB\-\-min\-depth\fR] [\fB\-\-max\-results\fR] [\fB\-j\fR|\fB\-\-threads\fR] [\fB\-\-one\-file\-system\fR] [\fB\-q\fR|\fB\-\-quiet\fR] [\fB\-\-show\-errors\fR] [\fB\-x\fR|\fB\-\-exec\fR] [\fB\-X\fR|\fB\-\-exec\-batch\fR] [\fB\-\-generate\-completions\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] [\fIPATTERN\fR] [\fIPATH\fR] [\fIsubcommands\fR]
+.SH DESCRIPTION
+Blazing\-fast file search tool
+.SH OPTIONS
+.TP
+\fB\-g\fR, \fB\-\-glob\fR
+Glob\-based search (default: regex)
+.TP
+\fB\-F\fR, \fB\-\-fixed\-strings\fR
+Treat pattern as a literal string
+.TP
+\fB\-r\fR, \fB\-\-regex\fR
+Force regex mode (default for non\-glob, non\-fixed)
+.TP
+\fB\-p\fR, \fB\-\-full\-path\fR
+Perform a search on the full path (not just basename)
+.TP
+\fB\-t\fR, \fB\-\-type\fR \fI<TYPE>\fR
+Filter by type: f(ile), d(irectory), l(symlink), x(executable), e(mpty), s(ocket), p(ipe), c(har\-device), b(lock\-device)
+.TP
+\fB\-e\fR, \fB\-\-extension\fR \fI<EXT>\fR
+Filter by file extension(s) (comma\-separated)
+.TP
+\fB\-S\fR, \fB\-\-size\fR \fI<SIZE>\fR
+Filter by file size (e.g. +1M, \-500k, 100b)
+.TP
+\fB\-\-changed\-within\fR \fI<DATE>\fR
+Filter by modification time (newer than, e.g. 1h, 2d, 2024\-01\-01)
+.TP
+\fB\-\-changed\-before\fR \fI<DATE>\fR
+Filter by modification time (older than, e.g. 1h, 2d, 2024\-01\-01)
+.TP
+\fB\-E\fR, \fB\-\-exclude\fR \fI<PATTERN>\fR
+Exclude files/directories matching a glob pattern (can be repeated)
+.TP
+\fB\-s\fR, \fB\-\-case\-sensitive\fR
+Case\-sensitive search (default: smart case)
+.TP
+\fB\-i\fR, \fB\-\-ignore\-case\fR
+Ignore case (default: smart case)
+.TP
+\fB\-H\fR, \fB\-\-hidden\fR
+Include hidden files and directories
+.TP
+\fB\-n\fR, \fB\-\-no\-ignore\fR
+Do not respect .gitignore
+.TP
+\fB\-\-no\-ignore\-vcs\fR
+Do not respect .gitignore (VCS only)
+.TP
+\fB\-u\fR, \fB\-\-unrestricted\fR
+Shorthand for \-\-hidden \-\-no\-ignore
+.TP
+\fB\-\-follow\fR
+Follow symbolic links
+.TP
+\fB\-a\fR, \fB\-\-absolute\-path\fR
+Show absolute file paths instead of relative
+.TP
+\fB\-l\fR, \fB\-\-list\fR
+Simple list output (one result per line)
+.TP
+\fB\-L\fR, \fB\-\-long\fR
+Print results with details (size, date, permissions)
+.TP
+\fB\-0\fR, \fB\-\-print0\fR
+Separate results by NUL character
+.TP
+\fB\-\-color\fR \fI<WHEN>\fR [default: auto]
+When to use color: auto, always, never (default: auto)
+.TP
+\fB\-m\fR, \fB\-\-modified\fR
+Sort results by modification time (newest first)
+.TP
+\fB\-d\fR, \fB\-\-max\-depth\fR \fI<NUM>\fR
+Maximum search depth (default: unlimited)
+.TP
+\fB\-\-min\-depth\fR \fI<NUM>\fR
+Minimum search depth
+.TP
+\fB\-\-max\-results\fR \fI<NUM>\fR
+Limit number of search results
+.TP
+\fB\-j\fR, \fB\-\-threads\fR \fI<NUM>\fR
+Number of threads to use
+.TP
+\fB\-\-one\-file\-system\fR
+Do not descend into different file systems
+.TP
+\fB\-q\fR, \fB\-\-quiet\fR
+Only show search results count, suppress normal output
+.TP
+\fB\-\-show\-errors\fR
+Display filesystem errors
+.TP
+\fB\-x\fR, \fB\-\-exec\fR \fI<CMD>...\fR
+Execute command for each search result (placeholders: {}, {/}, {//}, {.}, {/.})
+.TP
+\fB\-X\fR, \fB\-\-exec\-batch\fR \fI<CMD>...\fR
+Execute command once with all search results as arguments
+.TP
+\fB\-\-generate\-completions\fR \fI<SHELL>\fR
+Generate shell completion script (bash, zsh, fish, powershell, elvish)
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print version
+.TP
+[\fIPATTERN\fR]
+Search pattern (regex, glob, or plain text depending on mode)
+.TP
+[\fIPATH\fR]
+Root directory to search
+.SH SUBCOMMANDS
+.TP
+blaze\-bench(1)
+Benchmark command execution
+.TP
+blaze\-diff(1)
+Compare files or show git diffs
+.TP
+blaze\-du(1)
+Analyze disk usage
+.TP
+blaze\-jq(1)
+Process JSON with jq filters
+.TP
+blaze\-log(1)
+Watch and filter log files
+.TP
+blaze\-net(1)
+Network diagnostic tools
+.TP
+blaze\-ps(1)
+Display system process information
+.TP
+blaze\-rename(1)
+Batch rename files
+.TP
+blaze\-serve(1)
+Start an HTTP file server
+.TP
+blaze\-shell(1)
+Interactive REPL for blaze features
+.TP
+blaze\-stats(1)
+Count lines of code per language
+.TP
+blaze\-view(1)
+Display files with syntax highlighting
+.TP
+blaze\-help(1)
+Print this message or the help of the given subcommand(s)
+.SH EXTRA
+Subcommands:
+  blaze bench \-\- <cmd>           # Benchmark command execution
+  blaze diff <file1> <file2>    # Compare files
+  blaze du <path>               # Disk usage analyzer
+  blaze jq <filter>             # JSON processor (jq\-compatible)
+  blaze log <file>              # Log watcher
+  blaze net <scan|dns|ping>     # Network tools
+  blaze ps                      # Process viewer
+  blaze rename <p> <r> [files]  # Batch rename files
+  blaze serve                   # HTTP file server
+  blaze stats                   # Code statistics
+  blaze view <file>             # File viewer
+
+Examples:
+  blaze                          # List all files in current directory
+  blaze \*(Aqpattern\*(Aq                # Regex search for pattern
+  blaze \-g \*(Aq*.rs\*(Aq                # Glob: all Rust files
+  blaze \-F \*(Aqexact string\*(Aq        # Fixed\-string search
+  blaze \-t d src                 # Find directories under src/
+  blaze \-e rs,ts \-H              # .rs and .ts files, including hidden
+  blaze \-s README                # Case\-sensitive search
+  blaze \-S +1M                   # Files larger than 1 MB
+  blaze \-E \*(Aq*.log\*(Aq               # Exclude log files
+  blaze \-x vim {}                # Open each result in vim
+  blaze \-X rm {}                 # Batch delete all results
+.SH VERSION
+v1.0.1

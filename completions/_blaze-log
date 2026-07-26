@@ -1,0 +1,45 @@
+#compdef blaze-log
+
+autoload -U is-at-least
+
+_blaze-log() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-n+[Number of tail lines to show initially]:N:_default' \
+'--tail=[Number of tail lines to show initially]:N:_default' \
+'-F+[Filter pattern (case-insensitive substring match)]:PATTERN:_default' \
+'--filter=[Filter pattern (case-insensitive substring match)]:PATTERN:_default' \
+'--output=[Output format\: text, json, csv]:FORMAT:_default' \
+'-f[Follow mode (like tail -f)]' \
+'--follow[Follow mode (like tail -f)]' \
+'-H[Highlight filter matches in color]' \
+'--highlight[Highlight filter matches in color]' \
+'-v[Invert match (show lines NOT matching filter)]' \
+'--invert-match[Invert match (show lines NOT matching filter)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::files -- File(s) to watch or search:_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-log_commands] )) ||
+_blaze-log_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-log commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-log" ]; then
+    _blaze-log "$@"
+else
+    compdef _blaze-log blaze-log
+fi

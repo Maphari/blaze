@@ -1,0 +1,753 @@
+#compdef blaze
+
+autoload -U is-at-least
+
+_blaze() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-t+[Filter by type\: f(ile), d(irectory), l(symlink), x(executable), e(mpty), s(ocket), p(ipe), c(har-device), b(lock-device)]:TYPE:_default' \
+'--type=[Filter by type\: f(ile), d(irectory), l(symlink), x(executable), e(mpty), s(ocket), p(ipe), c(har-device), b(lock-device)]:TYPE:_default' \
+'-e+[Filter by file extension(s) (comma-separated)]:EXT:_default' \
+'--extension=[Filter by file extension(s) (comma-separated)]:EXT:_default' \
+'-S+[Filter by file size (e.g. +1M, -500k, 100b)]:SIZE:_default' \
+'--size=[Filter by file size (e.g. +1M, -500k, 100b)]:SIZE:_default' \
+'--changed-within=[Filter by modification time (newer than, e.g. 1h, 2d, 2024-01-01)]:DATE:_default' \
+'--changed-before=[Filter by modification time (older than, e.g. 1h, 2d, 2024-01-01)]:DATE:_default' \
+'*-E+[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'*--exclude=[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'--color=[When to use color\: auto, always, never (default\: auto)]:WHEN:_default' \
+'-d+[Maximum search depth (default\: unlimited)]:NUM:_default' \
+'--max-depth=[Maximum search depth (default\: unlimited)]:NUM:_default' \
+'--min-depth=[Minimum search depth]:NUM:_default' \
+'--max-results=[Limit number of search results]:NUM:_default' \
+'-j+[Number of threads to use]:NUM:_default' \
+'--threads=[Number of threads to use]:NUM:_default' \
+'*-x+[Execute command for each search result (placeholders\: {}, {/}, {//}, {.}, {/.})]:CMD:_default' \
+'*--exec=[Execute command for each search result (placeholders\: {}, {/}, {//}, {.}, {/.})]:CMD:_default' \
+'*-X+[Execute command once with all search results as arguments]:CMD:_default' \
+'*--exec-batch=[Execute command once with all search results as arguments]:CMD:_default' \
+'--generate-completions=[Generate shell completion script (bash, zsh, fish, powershell, elvish)]:SHELL:_default' \
+'-g[Glob-based search (default\: regex)]' \
+'--glob[Glob-based search (default\: regex)]' \
+'-F[Treat pattern as a literal string]' \
+'--fixed-strings[Treat pattern as a literal string]' \
+'-r[Force regex mode (default for non-glob, non-fixed)]' \
+'--regex[Force regex mode (default for non-glob, non-fixed)]' \
+'-p[Perform a search on the full path (not just basename)]' \
+'--full-path[Perform a search on the full path (not just basename)]' \
+'-s[Case-sensitive search (default\: smart case)]' \
+'--case-sensitive[Case-sensitive search (default\: smart case)]' \
+'-i[Ignore case (default\: smart case)]' \
+'--ignore-case[Ignore case (default\: smart case)]' \
+'-H[Include hidden files and directories]' \
+'--hidden[Include hidden files and directories]' \
+'-n[Do not respect .gitignore]' \
+'--no-ignore[Do not respect .gitignore]' \
+'--no-ignore-vcs[Do not respect .gitignore (VCS only)]' \
+'-u[Shorthand for --hidden --no-ignore]' \
+'--unrestricted[Shorthand for --hidden --no-ignore]' \
+'--follow[Follow symbolic links]' \
+'-a[Show absolute file paths instead of relative]' \
+'--absolute-path[Show absolute file paths instead of relative]' \
+'-l[Simple list output (one result per line)]' \
+'--list[Simple list output (one result per line)]' \
+'-L[Print results with details (size, date, permissions)]' \
+'--long[Print results with details (size, date, permissions)]' \
+'-0[Separate results by NUL character]' \
+'--print0[Separate results by NUL character]' \
+'-m[Sort results by modification time (newest first)]' \
+'--modified[Sort results by modification time (newest first)]' \
+'--one-file-system[Do not descend into different file systems]' \
+'-q[Only show search results count, suppress normal output]' \
+'--quiet[Only show search results count, suppress normal output]' \
+'--show-errors[Display filesystem errors]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'-V[Print version]' \
+'--version[Print version]' \
+'::pattern -- Search pattern (regex, glob, or plain text depending on mode):_default' \
+'::path -- Root directory to search:_default' \
+":: :_blaze_commands" \
+"*::: :->blaze" \
+&& ret=0
+    case $state in
+    (blaze)
+        words=($line[3] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-command-$line[3]:"
+        case $line[3] in
+            (bench)
+_arguments "${_arguments_options[@]}" : \
+'-c+[Number of iterations]:N:_default' \
+'--count=[Number of iterations]:N:_default' \
+'-w+[Number of warmup iterations (not counted)]:N:_default' \
+'--warmup=[Number of warmup iterations (not counted)]:N:_default' \
+'--json[Output as JSON]' \
+'--csv[Output as CSV]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::command -- Command to benchmark (use -- to separate):_default' \
+&& ret=0
+;;
+(diff)
+_arguments "${_arguments_options[@]}" : \
+'-C+[Context lines for diff output]:NUM:_default' \
+'--context=[Context lines for diff output]:NUM:_default' \
+'--color=[Color output\: auto, always, never]:WHEN:_default' \
+'-g[Show git diff (unstaged changes) instead of file comparison]' \
+'--git[Show git diff (unstaged changes) instead of file comparison]' \
+'--unified[Unified diff format (default)]' \
+'-s[Side-by-side view]' \
+'--side-by-side[Side-by-side view]' \
+'-w[Ignore whitespace changes]' \
+'--ignore-whitespace[Ignore whitespace changes]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::file1 -- First file to compare (or git revision):_default' \
+'::file2 -- Second file to compare (or git revision):_default' \
+&& ret=0
+;;
+(du)
+_arguments "${_arguments_options[@]}" : \
+'-d+[Maximum depth to descend]:NUM:_default' \
+'--max-depth=[Maximum depth to descend]:NUM:_default' \
+'--min-depth=[Minimum depth to display]:NUM:_default' \
+'-S+[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'--max-size=[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'-s+[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'--min-size=[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'*-E+[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'*--exclude=[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'--sort=[Sort by\: name, size (default\: size)]:COLUMN:_default' \
+'-L+[Limit the number of entries shown]:N:_default' \
+'--limit=[Limit the number of entries shown]:N:_default' \
+'-a[Include hidden files and directories]' \
+'--all[Include hidden files and directories]' \
+'-r[Reverse sort order]' \
+'--reverse[Reverse sort order]' \
+'--tree[Tree view output (default)]' \
+'--summary[Show summary per top-level directory only]' \
+'--json[Output as JSON]' \
+'--csv[Output as CSV]' \
+'--si[Use SI units (1000, not 1024)]' \
+'--apparent-size[Show apparent size instead of disk usage]' \
+'--no-header[Don'\''t show header row]' \
+'--follow[Follow symbolic links]' \
+'--config-file[Print the default config file path]' \
+'--config-dir[Print the config directory path]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::paths -- Path(s) to analyze (default\: current directory):_default' \
+&& ret=0
+;;
+(jq)
+_arguments "${_arguments_options[@]}" : \
+'-r[Raw output\: print strings without JSON quoting]' \
+'--raw-output[Raw output\: print strings without JSON quoting]' \
+'-c[Compact output\: print each result on one line]' \
+'--compact-output[Compact output\: print each result on one line]' \
+'-s[Slurp all input JSON values into an array and apply filter once]' \
+'--slurp[Slurp all input JSON values into an array and apply filter once]' \
+'-n[Null input\: start with \`null\` instead of reading input (useful for constructing values)]' \
+'--null-input[Null input\: start with \`null\` instead of reading input (useful for constructing values)]' \
+'--monochrome[Monochrome output\: no color]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':filter -- jq filter expression (e.g. `.key`, `.foo.bar`, `.\[\]`):_default' \
+'*::files -- Input JSON file(s) (default\: stdin):_default' \
+&& ret=0
+;;
+(log)
+_arguments "${_arguments_options[@]}" : \
+'-n+[Number of tail lines to show initially]:N:_default' \
+'--tail=[Number of tail lines to show initially]:N:_default' \
+'-F+[Filter pattern (case-insensitive substring match)]:PATTERN:_default' \
+'--filter=[Filter pattern (case-insensitive substring match)]:PATTERN:_default' \
+'--output=[Output format\: text, json, csv]:FORMAT:_default' \
+'-f[Follow mode (like tail -f)]' \
+'--follow[Follow mode (like tail -f)]' \
+'-H[Highlight filter matches in color]' \
+'--highlight[Highlight filter matches in color]' \
+'-v[Invert match (show lines NOT matching filter)]' \
+'--invert-match[Invert match (show lines NOT matching filter)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::files -- File(s) to watch or search:_default' \
+&& ret=0
+;;
+(net)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_blaze__subcmd__net_commands" \
+"*::: :->net" \
+&& ret=0
+
+    case $state in
+    (net)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-net-command-$line[1]:"
+        case $line[1] in
+            (scan)
+_arguments "${_arguments_options[@]}" : \
+'-p+[Port range (e.g. 1-1000, 80,443, or comma-separated)]:RANGE:_default' \
+'--ports=[Port range (e.g. 1-1000, 80,443, or comma-separated)]:RANGE:_default' \
+'--timeout=[Connection timeout in milliseconds]:MS:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':host -- Hostname or IP to scan:_default' \
+&& ret=0
+;;
+(dns)
+_arguments "${_arguments_options[@]}" : \
+'-s+[DNS server to query]:ADDR:_default' \
+'--server=[DNS server to query]:ADDR:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':hostname -- Hostname to resolve:_default' \
+&& ret=0
+;;
+(ping)
+_arguments "${_arguments_options[@]}" : \
+'--timeout=[Timeout in seconds]:SECS:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':url -- URL to check (e.g. https\://example.com):_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_blaze__subcmd__net__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-net-help-command-$line[1]:"
+        case $line[1] in
+            (scan)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(dns)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(ping)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(ps)
+_arguments "${_arguments_options[@]}" : \
+'-s+[Sort by column\: pid, user, cpu, mem, state, time, name (default\: cpu)]:COLUMN:_default' \
+'--sort=[Sort by column\: pid, user, cpu, mem, state, time, name (default\: cpu)]:COLUMN:_default' \
+'-w+[Watch mode\: refresh every N seconds (default\: 2)]:SECONDS:_default' \
+'--watch=[Watch mode\: refresh every N seconds (default\: 2)]:SECONDS:_default' \
+'-p+[Only show processes matching (comma-separated) PID(s)]:PIDS:_default' \
+'--pid=[Only show processes matching (comma-separated) PID(s)]:PIDS:_default' \
+'-U+[Filter by user name (e.g. "root", "maphari")]:USER:_default' \
+'--user=[Filter by user name (e.g. "root", "maphari")]:USER:_default' \
+'*-o+[Custom columns to display (comma-separated)]:COLUMNS:_default' \
+'*--columns=[Custom columns to display (comma-separated)]:COLUMNS:_default' \
+'--limit=[Limit the number of processes shown]:N:_default' \
+'--and[AND mode\: all keywords must match (default\: OR — any keyword matches)]' \
+'-r[Reverse sort order]' \
+'--reverse[Reverse sort order]' \
+'-t[Show process tree (parent-child relationships)]' \
+'--tree[Show process tree (parent-child relationships)]' \
+'-l[Show all columns (default\: compact)]' \
+'--long[Show all columns (default\: compact)]' \
+'-S[Show system summary (total processes, CPU, memory)]' \
+'--summary[Show system summary (total processes, CPU, memory)]' \
+'--no-header[Don'\''t show header row]' \
+'--list-columns[List available column types and exit]' \
+'--config-file[Print the default config file path]' \
+'--config-dir[Print the config directory path]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+'*::keywords -- Search keyword(s) — match against user and command (default\: show all):_default' \
+&& ret=0
+;;
+(rename)
+_arguments "${_arguments_options[@]}" : \
+'-n[Dry run — show what would be renamed without doing it]' \
+'--dry-run[Dry run — show what would be renamed without doing it]' \
+'-r[Treat pattern as regex (default\: literal)]' \
+'--regex[Treat pattern as regex (default\: literal)]' \
+'-R[Recursive — scan subdirectories]' \
+'--recursive[Recursive — scan subdirectories]' \
+'-f[Force rename even if target exists]' \
+'--force[Force rename even if target exists]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':pattern -- Search pattern (regex or literal):_default' \
+':replacement -- Replacement string (use $1, $2 etc. for regex groups):_default' \
+'*::files -- Files to rename (optional; defaults to current directory):_default' \
+&& ret=0
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+'-p+[Port to listen on]:PORT:_default' \
+'--port=[Port to listen on]:PORT:_default' \
+'-H+[Host address to bind to]:HOST:_default' \
+'--host=[Host address to bind to]:HOST:_default' \
+'-d+[Root directory to serve]:DIR:_default' \
+'--dir=[Root directory to serve]:DIR:_default' \
+'-a+[Basic authentication (format\: username\:password)]:CREDENTIALS:_default' \
+'--auth=[Basic authentication (format\: username\:password)]:CREDENTIALS:_default' \
+'--no-listing[Disable directory listing]' \
+'--no-symlinks[Don'\''t follow symbolic links]' \
+'--cors[Enable CORS headers (Access-Control-Allow-Origin\: *)]' \
+'-l[Enable request logging to stderr]' \
+'--log[Enable request logging to stderr]' \
+'-o[Open browser on start]' \
+'--open[Open browser on start]' \
+'--config-file[Print the default config file path]' \
+'--config-dir[Print the config directory path]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(shell)
+_arguments "${_arguments_options[@]}" : \
+'--history-size=[Number of history entries to keep (default\: 1000)]:HISTORY_SIZE:_default' \
+'--prompt=[Custom prompt string (default\: "blaze> ")]:PROMPT:_default' \
+'-d[Demo mode\: walk through all features interactively]' \
+'--demo[Demo mode\: walk through all features interactively]' \
+'--debug[Show debug information (parsed commands, timing)]' \
+'--monochrome[Disable colored output in the shell]' \
+'--config-file[Show the config file path]' \
+'--config-dir[Show the config directory path]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::script -- Optional script file to execute (runs non-interactively):_default' \
+&& ret=0
+;;
+(stats)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Filter by language(s) (comma-separated, e.g. "Rust,Python")]:LANGUAGES:_default' \
+'--type=[Filter by language(s) (comma-separated, e.g. "Rust,Python")]:LANGUAGES:_default' \
+'-s+[Sort by\: name, files, lines, code, comments, blanks (default\: name)]:COLUMN:_default' \
+'--sort=[Sort by\: name, files, lines, code, comments, blanks (default\: name)]:COLUMN:_default' \
+'*-E+[Exclude patterns (e.g. "*.log", "vendor/")]:PATTERN:_default' \
+'*--exclude=[Exclude patterns (e.g. "*.log", "vendor/")]:PATTERN:_default' \
+'--salary=[Average salary per year (USD) for cost estimation (default\: 120000)]:USD:_default' \
+'-f[Show per-file statistics]' \
+'--files[Show per-file statistics]' \
+'--cocomo[Show COCOMO cost estimates (effort, duration, team size, cost)]' \
+'--json[Output in JSON format]' \
+'-H[Include hidden files]' \
+'--hidden[Include hidden files]' \
+'-n[Do not respect .gitignore]' \
+'--no-ignore[Do not respect .gitignore]' \
+'--git[Show Git insights\: author statistics and code churn]' \
+'--list-languages[List supported languages and their file extensions]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::paths -- Directories/files to analyze (defaults to current directory):_files' \
+&& ret=0
+;;
+(view)
+_arguments "${_arguments_options[@]}" : \
+'-l+[Explicitly set the language for syntax highlighting]:LANG:_default' \
+'--language=[Explicitly set the language for syntax highlighting]:LANG:_default' \
+'-t+[Highlighting theme (see \`--list-themes\`)]:THEME:_default' \
+'--theme=[Highlighting theme (see \`--list-themes\`)]:THEME:_default' \
+'--theme-dark=[Dark terminal theme]:THEME:_default' \
+'--theme-light=[Light terminal theme]:THEME:_default' \
+'--style=[Which style components to show\: numbers, grid, header, changes, snip (comma-sep)]:COMPONENTS:_default' \
+'-r+[Only print lines from this range (e.g. \`10\:20\`, \`\:30\`, \`40\:\`)]:RANGE:_default' \
+'--line-range=[Only print lines from this range (e.g. \`10\:20\`, \`\:30\`, \`40\:\`)]:RANGE:_default' \
+'--paging=[When to use paging\: auto, always, never (default\: auto)]:WHEN:_default' \
+'--pager=[Specify pager command (default\: less)]:CMD:_default' \
+'--color=[When to use color\: auto, always, never (default\: auto)]:WHEN:_default' \
+'-H+[Highlight line range (e.g. \`5\:10\`, \`3\`, \`7\:\`)]:RANGE:_default' \
+'--highlight-line=[Highlight line range (e.g. \`5\:10\`, \`3\`, \`7\:\`)]:RANGE:_default' \
+'--file-name=[Custom filename to display (useful for stdin)]:NAME:_default' \
+'--binary=[How to handle binary files\: no-printing, as-text]:MODE:_default' \
+'--nonprintable-notation=[Non-printable character notation\: caret, unicode]:NOTATION:_default' \
+'*--map-syntax=[Map a file extension/pattern to a syntax language (e.g. "*.py\:Python")]:PATTERN:SYNTAX:_default' \
+'--diff-context=[Number of context lines to show around git changes]:NUM:_default' \
+'--tabs=[Tab width (spaces per tab)]:NUM:_default' \
+'--wrap=[Wrap lines (default\: wrap)]:WHEN:_default' \
+'--cache=[Manage syntax highlighting cache (build, clear)]:ACTION:_default' \
+'--no-line-numbers[Disable line numbers (shorthand for --style=grid)]' \
+'--plain[Disable the grid / decorations]' \
+'-A[Show all non-printable characters (like \`cat -A\`)]' \
+'--show-all[Show all non-printable characters (like \`cat -A\`)]' \
+'-s[Squeeze consecutive blank lines]' \
+'--squeeze-blank[Squeeze consecutive blank lines]' \
+'-d[Only show lines added/modified/removed relative to git index]' \
+'--diff[Only show lines added/modified/removed relative to git index]' \
+'-S[Chop long lines instead of wrapping (shorthand for --wrap=never)]' \
+'--chop-long-lines[Chop long lines instead of wrapping (shorthand for --wrap=never)]' \
+'--list-themes[List available highlighting themes]' \
+'--list-languages[List supported languages]' \
+'--config-file[Show path to config file]' \
+'--config-dir[Show config directory]' \
+'--no-config[Do not load config file]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::files -- Files to display (use `-` for stdin):_files' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_blaze__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-help-command-$line[1]:"
+        case $line[1] in
+            (bench)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(diff)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(du)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(jq)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(log)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(net)
+_arguments "${_arguments_options[@]}" : \
+":: :_blaze__subcmd__help__subcmd__net_commands" \
+"*::: :->net" \
+&& ret=0
+
+    case $state in
+    (net)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-help-net-command-$line[1]:"
+        case $line[1] in
+            (scan)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(dns)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(ping)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(ps)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rename)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(shell)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(stats)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(view)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_blaze_commands] )) ||
+_blaze_commands() {
+    local commands; commands=(
+'bench:Benchmark command execution' \
+'diff:Compare files or show git diffs' \
+'du:Analyze disk usage' \
+'jq:Process JSON with jq filters' \
+'log:Watch and filter log files' \
+'net:Network diagnostic tools' \
+'ps:Display system process information' \
+'rename:Batch rename files' \
+'serve:Start an HTTP file server' \
+'shell:Interactive REPL for blaze features' \
+'stats:Count lines of code per language' \
+'view:Display files with syntax highlighting' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__bench_commands] )) ||
+_blaze__subcmd__bench_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze bench commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__diff_commands] )) ||
+_blaze__subcmd__diff_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze diff commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__du_commands] )) ||
+_blaze__subcmd__du_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze du commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help_commands] )) ||
+_blaze__subcmd__help_commands() {
+    local commands; commands=(
+'bench:Benchmark command execution' \
+'diff:Compare files or show git diffs' \
+'du:Analyze disk usage' \
+'jq:Process JSON with jq filters' \
+'log:Watch and filter log files' \
+'net:Network diagnostic tools' \
+'ps:Display system process information' \
+'rename:Batch rename files' \
+'serve:Start an HTTP file server' \
+'shell:Interactive REPL for blaze features' \
+'stats:Count lines of code per language' \
+'view:Display files with syntax highlighting' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze help commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__bench_commands] )) ||
+_blaze__subcmd__help__subcmd__bench_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help bench commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__diff_commands] )) ||
+_blaze__subcmd__help__subcmd__diff_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help diff commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__du_commands] )) ||
+_blaze__subcmd__help__subcmd__du_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help du commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__help_commands] )) ||
+_blaze__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help help commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__jq_commands] )) ||
+_blaze__subcmd__help__subcmd__jq_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help jq commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__log_commands] )) ||
+_blaze__subcmd__help__subcmd__log_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help log commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__net_commands] )) ||
+_blaze__subcmd__help__subcmd__net_commands() {
+    local commands; commands=(
+'scan:Scan open ports on a host' \
+'dns:DNS lookup' \
+'ping:HTTP ping — check if a URL is reachable' \
+    )
+    _describe -t commands 'blaze help net commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__net__subcmd__dns_commands] )) ||
+_blaze__subcmd__help__subcmd__net__subcmd__dns_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help net dns commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__net__subcmd__ping_commands] )) ||
+_blaze__subcmd__help__subcmd__net__subcmd__ping_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help net ping commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__net__subcmd__scan_commands] )) ||
+_blaze__subcmd__help__subcmd__net__subcmd__scan_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help net scan commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__ps_commands] )) ||
+_blaze__subcmd__help__subcmd__ps_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help ps commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__rename_commands] )) ||
+_blaze__subcmd__help__subcmd__rename_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help rename commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__serve_commands] )) ||
+_blaze__subcmd__help__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help serve commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__shell_commands] )) ||
+_blaze__subcmd__help__subcmd__shell_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help shell commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__stats_commands] )) ||
+_blaze__subcmd__help__subcmd__stats_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help stats commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__help__subcmd__view_commands] )) ||
+_blaze__subcmd__help__subcmd__view_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze help view commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__jq_commands] )) ||
+_blaze__subcmd__jq_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze jq commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__log_commands] )) ||
+_blaze__subcmd__log_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze log commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net_commands] )) ||
+_blaze__subcmd__net_commands() {
+    local commands; commands=(
+'scan:Scan open ports on a host' \
+'dns:DNS lookup' \
+'ping:HTTP ping — check if a URL is reachable' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze net commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__dns_commands] )) ||
+_blaze__subcmd__net__subcmd__dns_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net dns commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__help_commands] )) ||
+_blaze__subcmd__net__subcmd__help_commands() {
+    local commands; commands=(
+'scan:Scan open ports on a host' \
+'dns:DNS lookup' \
+'ping:HTTP ping — check if a URL is reachable' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze net help commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__help__subcmd__dns_commands] )) ||
+_blaze__subcmd__net__subcmd__help__subcmd__dns_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net help dns commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__help__subcmd__help_commands] )) ||
+_blaze__subcmd__net__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net help help commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__help__subcmd__ping_commands] )) ||
+_blaze__subcmd__net__subcmd__help__subcmd__ping_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net help ping commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__help__subcmd__scan_commands] )) ||
+_blaze__subcmd__net__subcmd__help__subcmd__scan_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net help scan commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__ping_commands] )) ||
+_blaze__subcmd__net__subcmd__ping_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net ping commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__net__subcmd__scan_commands] )) ||
+_blaze__subcmd__net__subcmd__scan_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze net scan commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__ps_commands] )) ||
+_blaze__subcmd__ps_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze ps commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__rename_commands] )) ||
+_blaze__subcmd__rename_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze rename commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__serve_commands] )) ||
+_blaze__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze serve commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__shell_commands] )) ||
+_blaze__subcmd__shell_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze shell commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__stats_commands] )) ||
+_blaze__subcmd__stats_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze stats commands' commands "$@"
+}
+(( $+functions[_blaze__subcmd__view_commands] )) ||
+_blaze__subcmd__view_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze view commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze" ]; then
+    _blaze "$@"
+else
+    compdef _blaze blaze
+fi

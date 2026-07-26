@@ -1,0 +1,40 @@
+#compdef blaze-bench
+
+autoload -U is-at-least
+
+_blaze-bench() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-c+[Number of iterations]:N:_default' \
+'--count=[Number of iterations]:N:_default' \
+'-w+[Number of warmup iterations (not counted)]:N:_default' \
+'--warmup=[Number of warmup iterations (not counted)]:N:_default' \
+'--json[Output as JSON]' \
+'--csv[Output as CSV]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::command -- Command to benchmark (use -- to separate):_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-bench_commands] )) ||
+_blaze-bench_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-bench commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-bench" ]; then
+    _blaze-bench "$@"
+else
+    compdef _blaze-bench blaze-bench
+fi

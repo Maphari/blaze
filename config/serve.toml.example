@@ -1,0 +1,19 @@
+# ~/.config/blaze/serve.toml
+# Configuration for `blaze serve` — HTTP file server.
+#
+# Copy this file to ~/.config/blaze/serve.toml and modify as needed.
+
+# Port to listen on (default: 8080)
+port = 8080
+
+# Host address to bind to (default: 127.0.0.1)
+host = "127.0.0.1"
+
+# Root directory to serve (default: current directory)
+dir = "/var/www"
+
+# Enable CORS headers (Access-Control-Allow-Origin: *)
+cors = false
+
+# Enable request logging to stderr
+log = false

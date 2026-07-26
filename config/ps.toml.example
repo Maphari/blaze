@@ -1,0 +1,25 @@
+# ~/.config/blaze/ps.toml
+# Configuration for `blaze ps` — Process viewer.
+#
+# Copy this file to ~/.config/blaze/ps.toml and modify as needed.
+
+# Default columns to display
+columns = ["pid", "cpu", "mem", "state", "user", "command"]
+
+# Default sort column: pid, user, cpu, mem, state, time, name
+sort = "cpu"
+
+# Default to tree view (shows parent-child relationships)
+tree = false
+
+# Default to long mode (shows all columns including PPID, START)
+long = false
+
+# Hide header row by default
+no_header = false
+
+# Maximum number of processes to show
+limit = 100
+
+# Watch mode refresh interval in seconds
+watch_interval = 2.0

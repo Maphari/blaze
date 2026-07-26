@@ -1,0 +1,37 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH diff 1  "diff " 
+.SH NAME
+diff \- Compare files or show git diffs
+.SH SYNOPSIS
+\fBdiff\fR [\fB\-g\fR|\fB\-\-git\fR] [\fB\-C\fR|\fB\-\-context\fR] [\fB\-\-unified\fR] [\fB\-s\fR|\fB\-\-side\-by\-side\fR] [\fB\-\-color\fR] [\fB\-w\fR|\fB\-\-ignore\-whitespace\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIFILE1\fR] [\fIFILE2\fR] 
+.SH DESCRIPTION
+Compare files or show git diffs
+.SH OPTIONS
+.TP
+\fB\-g\fR, \fB\-\-git\fR
+Show git diff (unstaged changes) instead of file comparison
+.TP
+\fB\-C\fR, \fB\-\-context\fR \fI<NUM>\fR [default: 3]
+Context lines for diff output
+.TP
+\fB\-\-unified\fR
+Unified diff format (default)
+.TP
+\fB\-s\fR, \fB\-\-side\-by\-side\fR
+Side\-by\-side view
+.TP
+\fB\-\-color\fR \fI<WHEN>\fR [default: auto]
+Color output: auto, always, never
+.TP
+\fB\-w\fR, \fB\-\-ignore\-whitespace\fR
+Ignore whitespace changes
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIFILE1\fR]
+First file to compare (or git revision)
+.TP
+[\fIFILE2\fR]
+Second file to compare (or git revision)

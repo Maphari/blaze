@@ -1,0 +1,63 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ps 1  "ps " 
+.SH NAME
+ps \- Process viewer
+.SH SYNOPSIS
+\fBps\fR [\fB\-\-and\fR] [\fB\-s\fR|\fB\-\-sort\fR] [\fB\-r\fR|\fB\-\-reverse\fR] [\fB\-t\fR|\fB\-\-tree\fR] [\fB\-w\fR|\fB\-\-watch\fR] [\fB\-l\fR|\fB\-\-long\fR] [\fB\-p\fR|\fB\-\-pid\fR] [\fB\-U\fR|\fB\-\-user\fR] [\fB\-S\fR|\fB\-\-summary\fR] [\fB\-o\fR|\fB\-\-columns\fR] [\fB\-\-no\-header\fR] [\fB\-\-limit\fR] [\fB\-\-list\-columns\fR] [\fB\-\-config\-file\fR] [\fB\-\-config\-dir\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIKEYWORDS\fR] 
+.SH DESCRIPTION
+Process viewer
+.SH OPTIONS
+.TP
+\fB\-\-and\fR
+AND mode: all keywords must match (default: OR — any keyword matches)
+.TP
+\fB\-s\fR, \fB\-\-sort\fR \fI<COLUMN>\fR [default: cpu]
+Sort by column: pid, user, cpu, mem, state, time, name (default: cpu)
+.TP
+\fB\-r\fR, \fB\-\-reverse\fR
+Reverse sort order
+.TP
+\fB\-t\fR, \fB\-\-tree\fR
+Show process tree (parent\-child relationships)
+.TP
+\fB\-w\fR, \fB\-\-watch\fR \fI<SECONDS>\fR
+Watch mode: refresh every N seconds (default: 2)
+.TP
+\fB\-l\fR, \fB\-\-long\fR
+Show all columns (default: compact)
+.TP
+\fB\-p\fR, \fB\-\-pid\fR \fI<PIDS>\fR
+Only show processes matching (comma\-separated) PID(s)
+.TP
+\fB\-U\fR, \fB\-\-user\fR \fI<USER>\fR
+Filter by user name (e.g. "root", "maphari")
+.TP
+\fB\-S\fR, \fB\-\-summary\fR
+Show system summary (total processes, CPU, memory)
+.TP
+\fB\-o\fR, \fB\-\-columns\fR \fI<COLUMNS>\fR
+Custom columns to display (comma\-separated).
+
+Available columns: pid, ppid, cpu, mem, thr, state, user, start, command Example: \-\-columns pid,cpu,mem,state,command
+.TP
+\fB\-\-no\-header\fR
+Don\*(Aqt show header row
+.TP
+\fB\-\-limit\fR \fI<N>\fR
+Limit the number of processes shown
+.TP
+\fB\-\-list\-columns\fR
+List available column types and exit
+.TP
+\fB\-\-config\-file\fR
+Print the default config file path
+.TP
+\fB\-\-config\-dir\fR
+Print the config directory path
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+[\fIKEYWORDS\fR]
+Search keyword(s) — match against user and command (default: show all)

@@ -1,0 +1,36 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Rust sources
+*.rs text diff=rust
+
+# Cargo files
+Cargo.toml text
+Cargo.lock text
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+
+# Markdown / text
+*.md text
+*.txt text
+
+# Config files
+*.toml text
+*.yml text
+*.yaml text
+*.json text
+*.csv text
+
+# Man pages
+*.1 text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Lock files are auto-generated
+Cargo.lock -diff

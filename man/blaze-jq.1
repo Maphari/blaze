@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH jq 1  "jq " 
+.SH NAME
+jq \- JSON processor (jq\-compatible)
+.SH SYNOPSIS
+\fBjq\fR [\fB\-r\fR|\fB\-\-raw\-output\fR] [\fB\-c\fR|\fB\-\-compact\-output\fR] [\fB\-s\fR|\fB\-\-slurp\fR] [\fB\-n\fR|\fB\-\-null\-input\fR] [\fB\-\-monochrome\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIFILTER\fR> [\fIFILES\fR] 
+.SH DESCRIPTION
+JSON processor (jq\-compatible)
+.SH OPTIONS
+.TP
+\fB\-r\fR, \fB\-\-raw\-output\fR
+Raw output: print strings without JSON quoting
+.TP
+\fB\-c\fR, \fB\-\-compact\-output\fR
+Compact output: print each result on one line
+.TP
+\fB\-s\fR, \fB\-\-slurp\fR
+Slurp all input JSON values into an array and apply filter once
+.TP
+\fB\-n\fR, \fB\-\-null\-input\fR
+Null input: start with `null` instead of reading input (useful for constructing values)
+.TP
+\fB\-\-monochrome\fR
+Monochrome output: no color
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIFILTER\fR>
+jq filter expression (e.g. `.key`, `.foo.bar`, `.[]`)
+.TP
+[\fIFILES\fR]
+Input JSON file(s) (default: stdin)

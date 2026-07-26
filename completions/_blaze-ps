@@ -1,0 +1,58 @@
+#compdef blaze-ps
+
+autoload -U is-at-least
+
+_blaze-ps() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-s+[Sort by column\: pid, user, cpu, mem, state, time, name (default\: cpu)]:COLUMN:_default' \
+'--sort=[Sort by column\: pid, user, cpu, mem, state, time, name (default\: cpu)]:COLUMN:_default' \
+'-w+[Watch mode\: refresh every N seconds (default\: 2)]:SECONDS:_default' \
+'--watch=[Watch mode\: refresh every N seconds (default\: 2)]:SECONDS:_default' \
+'-p+[Only show processes matching (comma-separated) PID(s)]:PIDS:_default' \
+'--pid=[Only show processes matching (comma-separated) PID(s)]:PIDS:_default' \
+'-U+[Filter by user name (e.g. "root", "maphari")]:USER:_default' \
+'--user=[Filter by user name (e.g. "root", "maphari")]:USER:_default' \
+'*-o+[Custom columns to display (comma-separated)]:COLUMNS:_default' \
+'*--columns=[Custom columns to display (comma-separated)]:COLUMNS:_default' \
+'--limit=[Limit the number of processes shown]:N:_default' \
+'--and[AND mode\: all keywords must match (default\: OR — any keyword matches)]' \
+'-r[Reverse sort order]' \
+'--reverse[Reverse sort order]' \
+'-t[Show process tree (parent-child relationships)]' \
+'--tree[Show process tree (parent-child relationships)]' \
+'-l[Show all columns (default\: compact)]' \
+'--long[Show all columns (default\: compact)]' \
+'-S[Show system summary (total processes, CPU, memory)]' \
+'--summary[Show system summary (total processes, CPU, memory)]' \
+'--no-header[Don'\''t show header row]' \
+'--list-columns[List available column types and exit]' \
+'--config-file[Print the default config file path]' \
+'--config-dir[Print the config directory path]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+'*::keywords -- Search keyword(s) — match against user and command (default\: show all):_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-ps_commands] )) ||
+_blaze-ps_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-ps commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-ps" ]; then
+    _blaze-ps "$@"
+else
+    compdef _blaze-ps blaze-ps
+fi

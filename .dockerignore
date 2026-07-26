@@ -1,0 +1,30 @@
+# Rust build artifacts
+/target
+
+# Generated examples target
+examples/target/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Generated/artifacts
+completions/
+man/
+features/
+
+# CI
+.github/
+
+# Development
+scripts/
+plan/
+tests/
+benches/

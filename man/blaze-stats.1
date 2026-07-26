@@ -1,0 +1,49 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH stats 1  "stats " 
+.SH NAME
+stats \- Code statistics tool
+.SH SYNOPSIS
+\fBstats\fR [\fB\-t\fR|\fB\-\-type\fR] [\fB\-s\fR|\fB\-\-sort\fR] [\fB\-f\fR|\fB\-\-files\fR] [\fB\-\-cocomo\fR] [\fB\-\-json\fR] [\fB\-H\fR|\fB\-\-hidden\fR] [\fB\-n\fR|\fB\-\-no\-ignore\fR] [\fB\-E\fR|\fB\-\-exclude\fR] [\fB\-\-salary\fR] [\fB\-\-git\fR] [\fB\-\-list\-languages\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIPATHS\fR] 
+.SH DESCRIPTION
+Code statistics tool
+.SH OPTIONS
+.TP
+\fB\-t\fR, \fB\-\-type\fR \fI<LANGUAGES>\fR
+Filter by language(s) (comma\-separated, e.g. "Rust,Python")
+.TP
+\fB\-s\fR, \fB\-\-sort\fR \fI<COLUMN>\fR [default: name]
+Sort by: name, files, lines, code, comments, blanks (default: name)
+.TP
+\fB\-f\fR, \fB\-\-files\fR
+Show per\-file statistics
+.TP
+\fB\-\-cocomo\fR
+Show COCOMO cost estimates (effort, duration, team size, cost)
+.TP
+\fB\-\-json\fR
+Output in JSON format
+.TP
+\fB\-H\fR, \fB\-\-hidden\fR
+Include hidden files
+.TP
+\fB\-n\fR, \fB\-\-no\-ignore\fR
+Do not respect .gitignore
+.TP
+\fB\-E\fR, \fB\-\-exclude\fR \fI<PATTERN>\fR
+Exclude patterns (e.g. "*.log", "vendor/")
+.TP
+\fB\-\-salary\fR \fI<USD>\fR [default: 120000]
+Average salary per year (USD) for cost estimation (default: 120000)
+.TP
+\fB\-\-git\fR
+Show Git insights: author statistics and code churn
+.TP
+\fB\-\-list\-languages\fR
+List supported languages and their file extensions
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIPATHS\fR]
+Directories/files to analyze (defaults to current directory)

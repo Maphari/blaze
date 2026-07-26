@@ -1,0 +1,23 @@
+# blaze shell — Configuration file
+#
+# Location: ~/.config/blaze/shell.toml
+# All fields are optional.
+
+# Custom prompt string (default: "blaze> ")
+prompt = "🔥 $ "
+
+# Number of history entries to keep (default: 1000)
+history_size = 5000
+
+# Disable coloured output entirely (default: false)
+# monochrome = true
+
+# Show debug information (parsed commands, timing) (default: false)
+# debug = true
+
+# Custom ANSI colour codes (use standard ANSI escape sequences)
+# Prompt text colour (default: "\x1b[36m" = cyan)
+prompt_color = "\x1b[32m"          # Green
+
+# Error message colour (default: "\x1b[31m" = red)
+# error_color = "\x1b[33m"         # Yellow

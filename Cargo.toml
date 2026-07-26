@@ -1,0 +1,57 @@
+[package]
+name = "blazetools"
+version = "1.0.1"
+edition = "2021"
+description = "Blazing-fast all-in-one Rust CLI toolkit — 12 tools in 1 binary"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/maphari/blaze"
+homepage = "https://github.com/maphari/blaze"
+keywords = [
+    "cli",
+    "file-search",
+    "fd",
+    "developer-tools",
+    "all-in-one",
+]
+categories = [
+    "command-line-utilities",
+    "development-tools",
+    "network-programming",
+    "parsing",
+]
+
+# Binary is named 'blaze' so all docs, completions, and man pages stay correct
+[[bin]]
+name = "blaze"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+ignore = "0.4"
+regex = "1"
+rayon = "1"
+anyhow = "1"
+termcolor = "1"
+chrono = "0.4"
+globset = "0.4"
+clap_complete = "4"
+syntect = { version = "5", default-features = false, features = ["default-onig"] }
+terminal_size = "0.4"
+git2 = "0.21"
+dirs = "5"
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokei = "14"
+jaq-core = "3.1"
+jaq-json = "2.0"
+jaq-std = "3.0"
+sysinfo = "0.33"
+tiny_http = "0.12"
+mime_guess = "2"
+rustyline = "15"
+
+[dev-dependencies]
+tempfile = "3"
+clap_mangen = "0.2"

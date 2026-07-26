@@ -1,0 +1,22 @@
+# ~/.config/blaze/du.toml
+# Configuration for `blaze du` — Disk usage analyzer.
+#
+# Copy this file to ~/.config/blaze/du.toml and modify as needed.
+
+# Maximum depth to descend
+max_depth = 3
+
+# Include hidden files and directories
+all = false
+
+# Use SI units (1000, not 1024)
+si = false
+
+# Show apparent size instead of disk usage
+apparent_size = false
+
+# Sort column: name, size
+sort = "size"
+
+# Limit number of entries shown
+limit = 50

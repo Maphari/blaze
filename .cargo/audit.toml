@@ -1,0 +1,14 @@
+# Cargo audit configuration.
+#
+# Suppressed advisories are for unmaintained transitive dependencies
+# that cannot be directly upgraded by this project. The suppress
+# is applied only to "unmaintained" warnings, not security vulnerabilities.
+
+[advisories]
+# bincode — unmaintained; transitive dep of syntect (syntax highlighting)
+# No security vulnerability; syntect team aware.
+ignore = [
+    "RUSTSEC-2025-0141",   # bincode: unmaintained
+    "RUSTSEC-2020-0163",   # term_size: unmaintained (use terminal_size instead)
+    "RUSTSEC-2024-0320",   # yaml-rust: unmaintained
+]

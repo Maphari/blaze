@@ -1,0 +1,45 @@
+# ─── Rust build artifacts ────────────────────────────────────────────────
+/target
+examples/target/
+**/*.rs.bk
+
+# ─── Rustdoc build ───────────────────────────────────────────────────────
+/doc/
+/target/doc/
+
+# ─── Editor files ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+.ionide/
+
+# ─── OS files ────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── Environment files ───────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Editor directories (project-specific) ───────────────────────────────
+*.code-workspace
+
+# ─── Misc generated files ────────────────────────────────────────────────
+*.pyc
+__pycache__/
+
+RULES.md

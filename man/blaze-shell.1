@@ -1,0 +1,37 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH blaze 1  "blaze " 
+.SH NAME
+blaze \- Interactive shell for blaze — run all features in a REPL session
+.SH SYNOPSIS
+\fBblaze\fR [\fB\-d\fR|\fB\-\-demo\fR] [\fB\-\-debug\fR] [\fB\-\-monochrome\fR] [\fB\-\-history\-size\fR] [\fB\-\-prompt\fR] [\fB\-\-config\-file\fR] [\fB\-\-config\-dir\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fISCRIPT\fR] 
+.SH DESCRIPTION
+Interactive shell for blaze — run all features in a REPL session
+.SH OPTIONS
+.TP
+\fB\-d\fR, \fB\-\-demo\fR
+Demo mode: walk through all features interactively
+.TP
+\fB\-\-debug\fR
+Show debug information (parsed commands, timing)
+.TP
+\fB\-\-monochrome\fR
+Disable colored output in the shell
+.TP
+\fB\-\-history\-size\fR \fI<HISTORY_SIZE>\fR [default: 1000]
+Number of history entries to keep (default: 1000)
+.TP
+\fB\-\-prompt\fR \fI<PROMPT>\fR
+Custom prompt string (default: "blaze> ")
+.TP
+\fB\-\-config\-file\fR
+Show the config file path
+.TP
+\fB\-\-config\-dir\fR
+Show the config directory path
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fISCRIPT\fR]
+Optional script file to execute (runs non\-interactively)

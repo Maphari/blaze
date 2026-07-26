@@ -1,0 +1,28 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH bench 1  "bench " 
+.SH NAME
+bench \- Benchmark command execution
+.SH SYNOPSIS
+\fBbench\fR [\fB\-c\fR|\fB\-\-count\fR] [\fB\-w\fR|\fB\-\-warmup\fR] [\fB\-\-json\fR] [\fB\-\-csv\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICOMMAND\fR> 
+.SH DESCRIPTION
+Benchmark command execution
+.SH OPTIONS
+.TP
+\fB\-c\fR, \fB\-\-count\fR \fI<N>\fR [default: 10]
+Number of iterations
+.TP
+\fB\-w\fR, \fB\-\-warmup\fR \fI<N>\fR [default: 2]
+Number of warmup iterations (not counted)
+.TP
+\fB\-\-json\fR
+Output as JSON
+.TP
+\fB\-\-csv\fR
+Output as CSV
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fICOMMAND\fR>
+Command to benchmark (use \-\- to separate)

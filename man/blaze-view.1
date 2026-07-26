@@ -1,0 +1,103 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH view 1  "view " 
+.SH NAME
+view \- File viewer with syntax highlighting
+.SH SYNOPSIS
+\fBview\fR [\fB\-l\fR|\fB\-\-language\fR] [\fB\-t\fR|\fB\-\-theme\fR] [\fB\-\-theme\-dark\fR] [\fB\-\-theme\-light\fR] [\fB\-\-style\fR] [\fB\-r\fR|\fB\-\-line\-range\fR] [\fB\-\-no\-line\-numbers\fR] [\fB\-\-plain\fR] [\fB\-A\fR|\fB\-\-show\-all\fR] [\fB\-\-paging\fR] [\fB\-\-pager\fR] [\fB\-\-color\fR] [\fB\-H\fR|\fB\-\-highlight\-line\fR] [\fB\-\-file\-name\fR] [\fB\-s\fR|\fB\-\-squeeze\-blank\fR] [\fB\-\-binary\fR] [\fB\-\-nonprintable\-notation\fR] [\fB\-\-map\-syntax\fR] [\fB\-d\fR|\fB\-\-diff\fR] [\fB\-\-diff\-context\fR] [\fB\-S\fR|\fB\-\-chop\-long\-lines\fR] [\fB\-\-list\-themes\fR] [\fB\-\-list\-languages\fR] [\fB\-\-tabs\fR] [\fB\-\-wrap\fR] [\fB\-\-cache\fR] [\fB\-\-config\-file\fR] [\fB\-\-config\-dir\fR] [\fB\-\-no\-config\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIFILES\fR] 
+.SH DESCRIPTION
+File viewer with syntax highlighting
+.SH OPTIONS
+.TP
+\fB\-l\fR, \fB\-\-language\fR \fI<LANG>\fR
+Explicitly set the language for syntax highlighting
+.TP
+\fB\-t\fR, \fB\-\-theme\fR \fI<THEME>\fR
+Highlighting theme (see `\-\-list\-themes`)
+.TP
+\fB\-\-theme\-dark\fR \fI<THEME>\fR
+Dark terminal theme
+.TP
+\fB\-\-theme\-light\fR \fI<THEME>\fR
+Light terminal theme
+.TP
+\fB\-\-style\fR \fI<COMPONENTS>\fR
+Which style components to show: numbers, grid, header, changes, snip (comma\-sep)
+.TP
+\fB\-r\fR, \fB\-\-line\-range\fR \fI<RANGE>\fR
+Only print lines from this range (e.g. `10:20`, `:30`, `40:`)
+.TP
+\fB\-\-no\-line\-numbers\fR
+Disable line numbers (shorthand for \-\-style=grid)
+.TP
+\fB\-\-plain\fR
+Disable the grid / decorations
+.TP
+\fB\-A\fR, \fB\-\-show\-all\fR
+Show all non\-printable characters (like `cat \-A`)
+.TP
+\fB\-\-paging\fR \fI<WHEN>\fR [default: auto]
+When to use paging: auto, always, never (default: auto)
+.TP
+\fB\-\-pager\fR \fI<CMD>\fR
+Specify pager command (default: less)
+.TP
+\fB\-\-color\fR \fI<WHEN>\fR [default: auto]
+When to use color: auto, always, never (default: auto)
+.TP
+\fB\-H\fR, \fB\-\-highlight\-line\fR \fI<RANGE>\fR
+Highlight line range (e.g. `5:10`, `3`, `7:`)
+.TP
+\fB\-\-file\-name\fR \fI<NAME>\fR
+Custom filename to display (useful for stdin)
+.TP
+\fB\-s\fR, \fB\-\-squeeze\-blank\fR
+Squeeze consecutive blank lines
+.TP
+\fB\-\-binary\fR \fI<MODE>\fR [default: no\-printing]
+How to handle binary files: no\-printing, as\-text
+.TP
+\fB\-\-nonprintable\-notation\fR \fI<NOTATION>\fR [default: caret]
+Non\-printable character notation: caret, unicode
+.TP
+\fB\-\-map\-syntax\fR \fI<PATTERN:SYNTAX>\fR
+Map a file extension/pattern to a syntax language (e.g. "*.py:Python")
+.TP
+\fB\-d\fR, \fB\-\-diff\fR
+Only show lines added/modified/removed relative to git index
+.TP
+\fB\-\-diff\-context\fR \fI<NUM>\fR [default: 3]
+Number of context lines to show around git changes
+.TP
+\fB\-S\fR, \fB\-\-chop\-long\-lines\fR
+Chop long lines instead of wrapping (shorthand for \-\-wrap=never)
+.TP
+\fB\-\-list\-themes\fR
+List available highlighting themes
+.TP
+\fB\-\-list\-languages\fR
+List supported languages
+.TP
+\fB\-\-tabs\fR \fI<NUM>\fR [default: 4]
+Tab width (spaces per tab)
+.TP
+\fB\-\-wrap\fR \fI<WHEN>\fR [default: auto]
+Wrap lines (default: wrap)
+.TP
+\fB\-\-cache\fR \fI<ACTION>\fR
+Manage syntax highlighting cache (build, clear)
+.TP
+\fB\-\-config\-file\fR
+Show path to config file
+.TP
+\fB\-\-config\-dir\fR
+Show config directory
+.TP
+\fB\-\-no\-config\fR
+Do not load config file
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIFILES\fR]
+Files to display (use `\-` for stdin)

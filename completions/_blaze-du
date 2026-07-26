@@ -1,0 +1,60 @@
+#compdef blaze-du
+
+autoload -U is-at-least
+
+_blaze-du() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-d+[Maximum depth to descend]:NUM:_default' \
+'--max-depth=[Maximum depth to descend]:NUM:_default' \
+'--min-depth=[Minimum depth to display]:NUM:_default' \
+'-S+[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'--max-size=[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'-s+[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'--min-size=[Only show files/dirs larger than this size (e.g. +1M, -500k)]:SIZE:_default' \
+'*-E+[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'*--exclude=[Exclude files/directories matching a glob pattern (can be repeated)]:PATTERN:_default' \
+'--sort=[Sort by\: name, size (default\: size)]:COLUMN:_default' \
+'-L+[Limit the number of entries shown]:N:_default' \
+'--limit=[Limit the number of entries shown]:N:_default' \
+'-a[Include hidden files and directories]' \
+'--all[Include hidden files and directories]' \
+'-r[Reverse sort order]' \
+'--reverse[Reverse sort order]' \
+'--tree[Tree view output (default)]' \
+'--summary[Show summary per top-level directory only]' \
+'--json[Output as JSON]' \
+'--csv[Output as CSV]' \
+'--si[Use SI units (1000, not 1024)]' \
+'--apparent-size[Show apparent size instead of disk usage]' \
+'--no-header[Don'\''t show header row]' \
+'--follow[Follow symbolic links]' \
+'--config-file[Print the default config file path]' \
+'--config-dir[Print the config directory path]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::paths -- Path(s) to analyze (default\: current directory):_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-du_commands] )) ||
+_blaze-du_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-du commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-du" ]; then
+    _blaze-du "$@"
+else
+    compdef _blaze-du blaze-du
+fi

@@ -1,0 +1,46 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH serve 1  "serve " 
+.SH NAME
+serve \- HTTP file server
+.SH SYNOPSIS
+\fBserve\fR [\fB\-p\fR|\fB\-\-port\fR] [\fB\-H\fR|\fB\-\-host\fR] [\fB\-d\fR|\fB\-\-dir\fR] [\fB\-\-no\-listing\fR] [\fB\-\-no\-symlinks\fR] [\fB\-\-cors\fR] [\fB\-l\fR|\fB\-\-log\fR] [\fB\-a\fR|\fB\-\-auth\fR] [\fB\-o\fR|\fB\-\-open\fR] [\fB\-\-config\-file\fR] [\fB\-\-config\-dir\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+HTTP file server
+.SH OPTIONS
+.TP
+\fB\-p\fR, \fB\-\-port\fR \fI<PORT>\fR [default: 8080]
+Port to listen on
+.TP
+\fB\-H\fR, \fB\-\-host\fR \fI<HOST>\fR [default: 127.0.0.1]
+Host address to bind to
+.TP
+\fB\-d\fR, \fB\-\-dir\fR \fI<DIR>\fR [default: .]
+Root directory to serve
+.TP
+\fB\-\-no\-listing\fR
+Disable directory listing
+.TP
+\fB\-\-no\-symlinks\fR
+Don\*(Aqt follow symbolic links
+.TP
+\fB\-\-cors\fR
+Enable CORS headers (Access\-Control\-Allow\-Origin: *)
+.TP
+\fB\-l\fR, \fB\-\-log\fR
+Enable request logging to stderr
+.TP
+\fB\-a\fR, \fB\-\-auth\fR \fI<CREDENTIALS>\fR
+Basic authentication (format: username:password)
+.TP
+\fB\-o\fR, \fB\-\-open\fR
+Open browser on start
+.TP
+\fB\-\-config\-file\fR
+Print the default config file path
+.TP
+\fB\-\-config\-dir\fR
+Print the config directory path
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help

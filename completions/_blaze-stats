@@ -1,0 +1,51 @@
+#compdef blaze-stats
+
+autoload -U is-at-least
+
+_blaze-stats() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-t+[Filter by language(s) (comma-separated, e.g. "Rust,Python")]:LANGUAGES:_default' \
+'--type=[Filter by language(s) (comma-separated, e.g. "Rust,Python")]:LANGUAGES:_default' \
+'-s+[Sort by\: name, files, lines, code, comments, blanks (default\: name)]:COLUMN:_default' \
+'--sort=[Sort by\: name, files, lines, code, comments, blanks (default\: name)]:COLUMN:_default' \
+'*-E+[Exclude patterns (e.g. "*.log", "vendor/")]:PATTERN:_default' \
+'*--exclude=[Exclude patterns (e.g. "*.log", "vendor/")]:PATTERN:_default' \
+'--salary=[Average salary per year (USD) for cost estimation (default\: 120000)]:USD:_default' \
+'-f[Show per-file statistics]' \
+'--files[Show per-file statistics]' \
+'--cocomo[Show COCOMO cost estimates (effort, duration, team size, cost)]' \
+'--json[Output in JSON format]' \
+'-H[Include hidden files]' \
+'--hidden[Include hidden files]' \
+'-n[Do not respect .gitignore]' \
+'--no-ignore[Do not respect .gitignore]' \
+'--git[Show Git insights\: author statistics and code churn]' \
+'--list-languages[List supported languages and their file extensions]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::paths -- Directories/files to analyze (defaults to current directory):_files' \
+&& ret=0
+}
+
+(( $+functions[_blaze-stats_commands] )) ||
+_blaze-stats_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-stats commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-stats" ]; then
+    _blaze-stats "$@"
+else
+    compdef _blaze-stats blaze-stats
+fi

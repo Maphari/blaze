@@ -1,0 +1,73 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH du 1  "du " 
+.SH NAME
+du \- Disk usage analyzer
+.SH SYNOPSIS
+\fBdu\fR [\fB\-a\fR|\fB\-\-all\fR] [\fB\-d\fR|\fB\-\-max\-depth\fR] [\fB\-\-min\-depth\fR] [\fB\-S\fR|\fB\-\-max\-size\fR] [\fB\-s\fR|\fB\-\-min\-size\fR] [\fB\-E\fR|\fB\-\-exclude\fR] [\fB\-\-sort\fR] [\fB\-r\fR|\fB\-\-reverse\fR] [\fB\-\-tree\fR] [\fB\-\-summary\fR] [\fB\-\-json\fR] [\fB\-\-csv\fR] [\fB\-\-si\fR] [\fB\-\-apparent\-size\fR] [\fB\-\-no\-header\fR] [\fB\-L\fR|\fB\-\-limit\fR] [\fB\-\-follow\fR] [\fB\-\-config\-file\fR] [\fB\-\-config\-dir\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIPATHS\fR] 
+.SH DESCRIPTION
+Disk usage analyzer
+.SH OPTIONS
+.TP
+\fB\-a\fR, \fB\-\-all\fR
+Include hidden files and directories
+.TP
+\fB\-d\fR, \fB\-\-max\-depth\fR \fI<NUM>\fR
+Maximum depth to descend
+.TP
+\fB\-\-min\-depth\fR \fI<NUM>\fR
+Minimum depth to display
+.TP
+\fB\-S\fR, \fB\-\-max\-size\fR \fI<SIZE>\fR
+Only show files/dirs larger than this size (e.g. +1M, \-500k)
+.TP
+\fB\-s\fR, \fB\-\-min\-size\fR \fI<SIZE>\fR
+Only show files/dirs larger than this size (e.g. +1M, \-500k)
+.TP
+\fB\-E\fR, \fB\-\-exclude\fR \fI<PATTERN>\fR
+Exclude files/directories matching a glob pattern (can be repeated)
+.TP
+\fB\-\-sort\fR \fI<COLUMN>\fR [default: size]
+Sort by: name, size (default: size)
+.TP
+\fB\-r\fR, \fB\-\-reverse\fR
+Reverse sort order
+.TP
+\fB\-\-tree\fR
+Tree view output (default)
+.TP
+\fB\-\-summary\fR
+Show summary per top\-level directory only
+.TP
+\fB\-\-json\fR
+Output as JSON
+.TP
+\fB\-\-csv\fR
+Output as CSV
+.TP
+\fB\-\-si\fR
+Use SI units (1000, not 1024)
+.TP
+\fB\-\-apparent\-size\fR
+Show apparent size instead of disk usage
+.TP
+\fB\-\-no\-header\fR
+Don\*(Aqt show header row
+.TP
+\fB\-L\fR, \fB\-\-limit\fR \fI<N>\fR
+Limit the number of entries shown
+.TP
+\fB\-\-follow\fR
+Follow symbolic links
+.TP
+\fB\-\-config\-file\fR
+Print the default config file path
+.TP
+\fB\-\-config\-dir\fR
+Print the config directory path
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIPATHS\fR]
+Path(s) to analyze (default: current directory)

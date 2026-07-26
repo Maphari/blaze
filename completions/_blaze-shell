@@ -1,0 +1,42 @@
+#compdef blaze-shell
+
+autoload -U is-at-least
+
+_blaze-shell() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'--history-size=[Number of history entries to keep (default\: 1000)]:HISTORY_SIZE:_default' \
+'--prompt=[Custom prompt string (default\: "blaze> ")]:PROMPT:_default' \
+'-d[Demo mode\: walk through all features interactively]' \
+'--demo[Demo mode\: walk through all features interactively]' \
+'--debug[Show debug information (parsed commands, timing)]' \
+'--monochrome[Disable colored output in the shell]' \
+'--config-file[Show the config file path]' \
+'--config-dir[Show the config directory path]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::script -- Optional script file to execute (runs non-interactively):_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-shell_commands] )) ||
+_blaze-shell_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-shell commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-shell" ]; then
+    _blaze-shell "$@"
+else
+    compdef _blaze-shell blaze-shell
+fi

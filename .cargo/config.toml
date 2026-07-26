@@ -1,0 +1,31 @@
+# Cross-compilation configuration for blaze.
+#
+# To add a new target, install with rustup then uncomment the [target.*] section.
+#
+# Install targets:
+#   rustup target add x86_64-unknown-linux-gnu
+#   rustup target add aarch64-apple-darwin
+#   rustup target add x86_64-pc-windows-msvc
+#   rustup target add aarch64-unknown-linux-gnu
+#   rustup target add x86_64-unknown-linux-musl
+
+# Linker configuration per target (uncomment when cross-compiling)
+#
+# [target.x86_64-unknown-linux-gnu]
+# linker = "x86_64-linux-gnu-gcc"
+#
+# [target.aarch64-unknown-linux-gnu]
+# linker = "aarch64-linux-gnu-gcc"
+#
+# [target.x86_64-pc-windows-msvc]
+# linker = "x86_64-w64-mingw32-gcc"
+#
+# [target.x86_64-unknown-linux-musl]
+# linker = "x86_64-linux-musl-gcc"
+
+# Optimisation settings for release builds
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

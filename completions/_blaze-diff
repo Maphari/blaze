@@ -1,0 +1,45 @@
+#compdef blaze-diff
+
+autoload -U is-at-least
+
+_blaze-diff() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-C+[Context lines for diff output]:NUM:_default' \
+'--context=[Context lines for diff output]:NUM:_default' \
+'--color=[Color output\: auto, always, never]:WHEN:_default' \
+'-g[Show git diff (unstaged changes) instead of file comparison]' \
+'--git[Show git diff (unstaged changes) instead of file comparison]' \
+'--unified[Unified diff format (default)]' \
+'-s[Side-by-side view]' \
+'--side-by-side[Side-by-side view]' \
+'-w[Ignore whitespace changes]' \
+'--ignore-whitespace[Ignore whitespace changes]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::file1 -- First file to compare (or git revision):_default' \
+'::file2 -- Second file to compare (or git revision):_default' \
+&& ret=0
+}
+
+(( $+functions[_blaze-diff_commands] )) ||
+_blaze-diff_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-diff commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-diff" ]; then
+    _blaze-diff "$@"
+else
+    compdef _blaze-diff blaze-diff
+fi

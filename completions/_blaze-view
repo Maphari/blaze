@@ -1,0 +1,71 @@
+#compdef blaze-view
+
+autoload -U is-at-least
+
+_blaze-view() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-l+[Explicitly set the language for syntax highlighting]:LANG:_default' \
+'--language=[Explicitly set the language for syntax highlighting]:LANG:_default' \
+'-t+[Highlighting theme (see \`--list-themes\`)]:THEME:_default' \
+'--theme=[Highlighting theme (see \`--list-themes\`)]:THEME:_default' \
+'--theme-dark=[Dark terminal theme]:THEME:_default' \
+'--theme-light=[Light terminal theme]:THEME:_default' \
+'--style=[Which style components to show\: numbers, grid, header, changes, snip (comma-sep)]:COMPONENTS:_default' \
+'-r+[Only print lines from this range (e.g. \`10\:20\`, \`\:30\`, \`40\:\`)]:RANGE:_default' \
+'--line-range=[Only print lines from this range (e.g. \`10\:20\`, \`\:30\`, \`40\:\`)]:RANGE:_default' \
+'--paging=[When to use paging\: auto, always, never (default\: auto)]:WHEN:_default' \
+'--pager=[Specify pager command (default\: less)]:CMD:_default' \
+'--color=[When to use color\: auto, always, never (default\: auto)]:WHEN:_default' \
+'-H+[Highlight line range (e.g. \`5\:10\`, \`3\`, \`7\:\`)]:RANGE:_default' \
+'--highlight-line=[Highlight line range (e.g. \`5\:10\`, \`3\`, \`7\:\`)]:RANGE:_default' \
+'--file-name=[Custom filename to display (useful for stdin)]:NAME:_default' \
+'--binary=[How to handle binary files\: no-printing, as-text]:MODE:_default' \
+'--nonprintable-notation=[Non-printable character notation\: caret, unicode]:NOTATION:_default' \
+'*--map-syntax=[Map a file extension/pattern to a syntax language (e.g. "*.py\:Python")]:PATTERN:SYNTAX:_default' \
+'--diff-context=[Number of context lines to show around git changes]:NUM:_default' \
+'--tabs=[Tab width (spaces per tab)]:NUM:_default' \
+'--wrap=[Wrap lines (default\: wrap)]:WHEN:_default' \
+'--cache=[Manage syntax highlighting cache (build, clear)]:ACTION:_default' \
+'--no-line-numbers[Disable line numbers (shorthand for --style=grid)]' \
+'--plain[Disable the grid / decorations]' \
+'-A[Show all non-printable characters (like \`cat -A\`)]' \
+'--show-all[Show all non-printable characters (like \`cat -A\`)]' \
+'-s[Squeeze consecutive blank lines]' \
+'--squeeze-blank[Squeeze consecutive blank lines]' \
+'-d[Only show lines added/modified/removed relative to git index]' \
+'--diff[Only show lines added/modified/removed relative to git index]' \
+'-S[Chop long lines instead of wrapping (shorthand for --wrap=never)]' \
+'--chop-long-lines[Chop long lines instead of wrapping (shorthand for --wrap=never)]' \
+'--list-themes[List available highlighting themes]' \
+'--list-languages[List supported languages]' \
+'--config-file[Show path to config file]' \
+'--config-dir[Show config directory]' \
+'--no-config[Do not load config file]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::files -- Files to display (use `-` for stdin):_files' \
+&& ret=0
+}
+
+(( $+functions[_blaze-view_commands] )) ||
+_blaze-view_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-view commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-view" ]; then
+    _blaze-view "$@"
+else
+    compdef _blaze-view blaze-view
+fi

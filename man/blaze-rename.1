@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH rename 1  "rename " 
+.SH NAME
+rename \- Batch rename files
+.SH SYNOPSIS
+\fBrename\fR [\fB\-n\fR|\fB\-\-dry\-run\fR] [\fB\-r\fR|\fB\-\-regex\fR] [\fB\-R\fR|\fB\-\-recursive\fR] [\fB\-f\fR|\fB\-\-force\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIPATTERN\fR> <\fIREPLACEMENT\fR> [\fIFILES\fR] 
+.SH DESCRIPTION
+Batch rename files
+.SH OPTIONS
+.TP
+\fB\-n\fR, \fB\-\-dry\-run\fR
+Dry run — show what would be renamed without doing it
+.TP
+\fB\-r\fR, \fB\-\-regex\fR
+Treat pattern as regex (default: literal)
+.TP
+\fB\-R\fR, \fB\-\-recursive\fR
+Recursive — scan subdirectories
+.TP
+\fB\-f\fR, \fB\-\-force\fR
+Force rename even if target exists
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIPATTERN\fR>
+Search pattern (regex or literal)
+.TP
+<\fIREPLACEMENT\fR>
+Replacement string (use $1, $2 etc. for regex groups)
+.TP
+[\fIFILES\fR]
+Files to rename (optional; defaults to current directory)

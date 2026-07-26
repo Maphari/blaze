@@ -1,0 +1,153 @@
+#compdef blaze-net
+
+autoload -U is-at-least
+
+_blaze-net() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_blaze-net_commands" \
+"*::: :->net" \
+&& ret=0
+    case $state in
+    (net)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-net-command-$line[1]:"
+        case $line[1] in
+            (scan)
+_arguments "${_arguments_options[@]}" : \
+'-p+[Port range (e.g. 1-1000, 80,443, or comma-separated)]:RANGE:_default' \
+'--ports=[Port range (e.g. 1-1000, 80,443, or comma-separated)]:RANGE:_default' \
+'--timeout=[Connection timeout in milliseconds]:MS:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':host -- Hostname or IP to scan:_default' \
+&& ret=0
+;;
+(dns)
+_arguments "${_arguments_options[@]}" : \
+'-s+[DNS server to query]:ADDR:_default' \
+'--server=[DNS server to query]:ADDR:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':hostname -- Hostname to resolve:_default' \
+&& ret=0
+;;
+(ping)
+_arguments "${_arguments_options[@]}" : \
+'--timeout=[Timeout in seconds]:SECS:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':url -- URL to check (e.g. https\://example.com):_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_blaze-net__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:blaze-net-help-command-$line[1]:"
+        case $line[1] in
+            (scan)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(dns)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(ping)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_blaze-net_commands] )) ||
+_blaze-net_commands() {
+    local commands; commands=(
+'scan:Scan open ports on a host' \
+'dns:DNS lookup' \
+'ping:HTTP ping — check if a URL is reachable' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze-net commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__dns_commands] )) ||
+_blaze-net__subcmd__dns_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net dns commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__help_commands] )) ||
+_blaze-net__subcmd__help_commands() {
+    local commands; commands=(
+'scan:Scan open ports on a host' \
+'dns:DNS lookup' \
+'ping:HTTP ping — check if a URL is reachable' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'blaze-net help commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__help__subcmd__dns_commands] )) ||
+_blaze-net__subcmd__help__subcmd__dns_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net help dns commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__help__subcmd__help_commands] )) ||
+_blaze-net__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net help help commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__help__subcmd__ping_commands] )) ||
+_blaze-net__subcmd__help__subcmd__ping_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net help ping commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__help__subcmd__scan_commands] )) ||
+_blaze-net__subcmd__help__subcmd__scan_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net help scan commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__ping_commands] )) ||
+_blaze-net__subcmd__ping_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net ping commands' commands "$@"
+}
+(( $+functions[_blaze-net__subcmd__scan_commands] )) ||
+_blaze-net__subcmd__scan_commands() {
+    local commands; commands=()
+    _describe -t commands 'blaze-net scan commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_blaze-net" ]; then
+    _blaze-net "$@"
+else
+    compdef _blaze-net blaze-net
+fi
