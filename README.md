@@ -474,7 +474,6 @@ blaze/
 ├── SECURITY.md                 # Security vulnerability policy
 ├── SUPPORT.md                  # Getting help guide
 ├── CONTRIBUTING.md             # Contributor guide
-├── RULES.md                    # Project conventions & clean code
 └── CHANGELOG.md                # Version history (Keep a Changelog)
 ```
 
